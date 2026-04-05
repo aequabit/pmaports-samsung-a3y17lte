@@ -1,4 +1,5 @@
-maintainer=""
+# Co-Maintainer: Ali Nasrullayev <nesrullayev.ali@gmail.com>
+maintainer="Arseniy Velikanov <adomerlee@gmail.com>"
 pkgname=firmware-xiaomi-vayu
 pkgver=2
 pkgrel=0
