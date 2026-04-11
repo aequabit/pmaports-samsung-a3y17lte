@@ -1,8 +1,9 @@
+# Archived: the only maintainter don't want to maintain this package anymore
 # Reference: <https://postmarketos.org/devicepkg>
-maintainer=""
-pkgname=device-dongshanpi-nezhastu
-pkgdesc="DongshanPi NeZha STU"
-pkgver=3
+maintainer="exkc <exxxxkc@getgoogleoff.me>"
+pkgname=device-mangopi-mq-pro
+pkgdesc="MangoPi MQ-Pro"
+pkgver=4
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -12,13 +13,13 @@ options="!check !archcheck pmb:strict"
 depends="
 	linux-postmarketos-allwinner-d1
 	postmarketos-base
-	u-boot-dongshanpi-nezhastu
+	u-boot-mangopi-mq-pro
 "
 makedepends="
 	devicepkg-dev
 	grub
 	grub-efi
-"
+	"
 source="deviceinfo kernel-cmdline.conf"
 
 build() {
@@ -56,9 +57,9 @@ package() {
 	devicepkg_package $startdir $pkgname
 	install -Dm644 bootriscv64.efi \
 		"$pkgdir"/boot/efi/boot/bootriscv64.efi
-}
+	}
 
 sha512sums="
-f7ac98412c568ec4454749d8982949a1303f93cd91748b9584539933bffc7b98386222a70d8d4b9ba6afba265dc4443ebb9f87dd31ca89c1a4566540d15a2afc  deviceinfo
-16d12823fa5b717a0053ac65c98e8be9e18d28b8b0092f40ca20a89b4e7e611763d0a2a83594d98f3735fc652a27286134e2cc4957f10bb57ca6384bac2c203e  kernel-cmdline.conf
+dbe4852febb466d593b6c81895aa90b97c43ac6ce4876b222b07d0728d0f385952c6a30aadec512f31f23f7564a0c6db4b44ade31e04079fab4539ea2b956a32  deviceinfo
+b69fb6d8eac4b2cfffe373129b6169960d9938909979fb3e63698140c397c955b172083b5eeae03d181f34c8a8ca7d9e620fc4d72a4cc5ec94f0e2502a375485  kernel-cmdline.conf
 "
