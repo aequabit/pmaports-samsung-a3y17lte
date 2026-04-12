@@ -17,7 +17,7 @@ url="https://gitlab.com/alinasrullayev/firmware-xiaomi-vayu"
 arch="aarch64"
 license="proprietary"
 options="!check !strip !archcheck !tracedeps pmb:cross-native"
-_commit="61f7c3ab763143dd995f85749437fcc3caf63fc0"
+_commit="821ffccdc41ce4cb1377b3e37a05eddbf74115f0"
 source="
 	$pkgname-$_commit.tar.gz::$url/-/archive/$_commit/$pkgname-$_commit.tar.gz
 	30-gpu-firmware.files
@@ -33,15 +33,15 @@ package() {
 adsp() {
 	pkgdesc="Xiaomi POCO X3 Pro adsp firmware"
 
-	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/vayu/adsp* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/vayu/"
+	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/adsp* -t \
+		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 }
 
 adreno() {
 	pkgdesc="Xiaomi POCO X3 Pro adreno firmware"
 
-	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/vayu/a6* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/vayu/"
+	install -Dm644 "$builddir"/lib/firmware/qcom/a6* -t \
+		"$subpkgdir/lib/firmware/qcom/"
 
 	install -Dm644 "$srcdir/30-gpu-firmware.files" \
 		"$subpkgdir/usr/share/mkinitfs/files/30-gpu-firmware.files"
@@ -67,15 +67,15 @@ bluetooth() {
 cdsp() {
 	pkgdesc="Xiaomi POCO X3 Pro cdsp firmware"
 
-	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/vayu/cdsp* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/vayu/"
+	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/cdsp* -t \
+		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 }
 
 modem() {
 	pkgdesc="Xiaomi POCO X3 Pro modem firmware"
 
-	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/vayu/modem* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/vayu/"
+	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/modem* -t \
+		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 }
 
 touchscreen() {
@@ -91,12 +91,12 @@ touchscreen() {
 wlan() {
 	pkgdesc="Xiaomi POCO X3 Pro wlan firmware"
 
-	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/vayu/wlanmdsp.mbn -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/vayu/"
+	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/wlanmdsp.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 }
 
 sha512sums="
-e9d7860dac34fa33144829e01703a04ef81d2eb837a3fcf6a838ff63b67dd9294b6a535cf1fa3a650f43f1ae9568ea1292faa936be540dc492470103f42c69d0  firmware-xiaomi-vayu-61f7c3ab763143dd995f85749437fcc3caf63fc0.tar.gz
+5d1c7ba569257efe75cb6a63a31d756f8c2395da16d2d89e41dfbc3f237e99cbd3f88047c0ecfe2e292412604d7e2f00333c76d831629331561fa130f8d3e1d9  firmware-xiaomi-vayu-821ffccdc41ce4cb1377b3e37a05eddbf74115f0.tar.gz
 fa04a5e8123903f4f8b7c9afb50c53c83a4fc61010c50169600c4b6f45b668cbfdaf237f51812bd20f89f63279229d707168511561f6c63c5a16d881763c4929  30-gpu-firmware.files
 6da6100e701ec1b1893de807ad48904cb49d50f914d53224ec152a0f52c92f47db6e2702c311165a5ca1a5e991a2541a1627e91b3aeb2875694257c2513741a8  30-touchscreen-firmware.files
 "

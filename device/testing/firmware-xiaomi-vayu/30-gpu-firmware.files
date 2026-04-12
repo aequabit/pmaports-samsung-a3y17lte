@@ -1,3 +1,3 @@
-/lib/firmware/qcom/sm8150/vayu/a630_sqe.fw
-/lib/firmware/qcom/sm8150/vayu/a640_gmu.bin
-/lib/firmware/qcom/sm8150/vayu/a640_zap.mbn
+/lib/firmware/qcom/a630_sqe.fw
+/lib/firmware/qcom/a640_gmu.bin
+/lib/firmware/qcom/a640_zap.mbn
