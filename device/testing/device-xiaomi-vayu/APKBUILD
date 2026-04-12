@@ -1,5 +1,5 @@
 # Reference: <https://postmarketos.org/devicepkg>
-maintainer="Arseniy Velikanov <adomerlee@gmail.com>"
+maintainer="Ali Nasrullayev <nesrullayev.ali@gmail.com>"
 pkgname=device-xiaomi-vayu
 pkgdesc="Xiaomi POCO X3 Pro"
 pkgver=4
