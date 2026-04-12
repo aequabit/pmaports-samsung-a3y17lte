@@ -17,7 +17,7 @@ url="https://gitlab.com/alinasrullayev/firmware-xiaomi-vayu"
 arch="aarch64"
 license="proprietary"
 options="!check !strip !archcheck !tracedeps pmb:cross-native"
-_commit="821ffccdc41ce4cb1377b3e37a05eddbf74115f0"
+_commit="9240ae83a70189c7513666a245a72de2c7aaf698"
 source="
 	$pkgname-$_commit.tar.gz::$url/-/archive/$_commit/$pkgname-$_commit.tar.gz
 	30-gpu-firmware.files
@@ -42,6 +42,9 @@ adreno() {
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/a6* -t \
 		"$subpkgdir/lib/firmware/qcom/"
+
+	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/a640_zap.mbn -t \
+		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$srcdir/30-gpu-firmware.files" \
 		"$subpkgdir/usr/share/mkinitfs/files/30-gpu-firmware.files"
@@ -96,7 +99,7 @@ wlan() {
 }
 
 sha512sums="
-5d1c7ba569257efe75cb6a63a31d756f8c2395da16d2d89e41dfbc3f237e99cbd3f88047c0ecfe2e292412604d7e2f00333c76d831629331561fa130f8d3e1d9  firmware-xiaomi-vayu-821ffccdc41ce4cb1377b3e37a05eddbf74115f0.tar.gz
-7ea38501aba09b62b64d688d259aa3e7396709da59437e3e9d0ae6cda4bbd0005d45be152c664fc4178763ee7c0a4480d0179b27b8a8cfc094af91a5e8210c64  30-gpu-firmware.files
+dc94db8d3988c9c7cf64abea0801488e08f528cb6cc7693954f025d160347be8d900823461b3b51bee553f1876b093e8a87dc04ca9b648f82b5609feea2ec57a  firmware-xiaomi-vayu-9240ae83a70189c7513666a245a72de2c7aaf698.tar.gz
+3bd126b54a454510ae6c7138e383c88d5c3242748a918940225fc730960c7b7d5ae0956e2d1b214f0f7ef8fc9d7ddb8ef9660b0f95c36f097f24cbcc4efe73ed  30-gpu-firmware.files
 6da6100e701ec1b1893de807ad48904cb49d50f914d53224ec152a0f52c92f47db6e2702c311165a5ca1a5e991a2541a1627e91b3aeb2875694257c2513741a8  30-touchscreen-firmware.files
 "
