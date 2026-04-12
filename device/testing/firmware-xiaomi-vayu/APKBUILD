@@ -1,6 +1,7 @@
-maintainer=""
+# Co-Maintainer: Ali Nasrullayev <nesrullayev.ali@gmail.com>
+maintainer="Arseniy Velikanov <adomerlee@gmail.com>"
 pkgname=firmware-xiaomi-vayu
-pkgver=1
+pkgver=2
 pkgrel=0
 pkgdesc="Firmware for Xiaomi POCO X3 Pro"
 subpackages="
@@ -89,6 +90,6 @@ ath10k() {
 
 sha512sums="
 19cdb00dec5e59585eb50787300ed897a2c3a1d6956e8729f248e449ec1af29d39b4bee5251d56f803cd3121560d1ff61e8332e9d080dd6aee2792ae075eda11  firmware-xiaomi-vayu-2dc9790c669041385d364d3fcee092545534f88d.tar.gz
-6d572c91fadf21031c7588172f3ba378c61073ab00908cb61411983063960f44a92039bd7dd3f3893f24ee30b6c6c7ab9da6ddfe2130a8ba5116ed32d8c9bbaf  30-gpu-firmware.files
+7ea38501aba09b62b64d688d259aa3e7396709da59437e3e9d0ae6cda4bbd0005d45be152c664fc4178763ee7c0a4480d0179b27b8a8cfc094af91a5e8210c64  30-gpu-firmware.files
 2c1bbc9e95c65adc2aecc985b728670e56b8d5e71d0476779e05275710f85c2ce246e744524048429f9c956bf7af52e568043c7404c68d4c69ca0ebeb4e49657  30-touchscreen-firmware.files
 "
