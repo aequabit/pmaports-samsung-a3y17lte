@@ -3,16 +3,6 @@ pkgname=firmware-xiaomi-vayu
 pkgver=2
 pkgrel=0
 pkgdesc="Firmware for Xiaomi POCO X3 Pro"
-subpackages="
-	$pkgname-adsp
-	$pkgname-adreno
-	$pkgname-ath10k
-	$pkgname-bluetooth
-	$pkgname-cdsp
-	$pkgname-modem
-	$pkgname-touchscreen
-	$pkgname-wlan
-	"
 url="https://gitlab.com/alinasrullayev/firmware-xiaomi-vayu"
 arch="aarch64"
 license="proprietary"
@@ -20,86 +10,40 @@ options="!check !strip !archcheck !tracedeps pmb:cross-native"
 _commit="9240ae83a70189c7513666a245a72de2c7aaf698"
 source="
 	$pkgname-$_commit.tar.gz::$url/-/archive/$_commit/$pkgname-$_commit.tar.gz
-	30-gpu-firmware.files
 	30-touchscreen-firmware.files
 "
 builddir="$srcdir/$pkgname-$_commit"
+depends="
+	firmware-qcom-adreno-a640
+	linux-firmware-ath10k
+	linux-firmware-qca
+	"
 
 package() {
-	# parent package is empty
-	mkdir -p "$pkgdir"
-}
-
-adsp() {
-	pkgdesc="Xiaomi POCO X3 Pro adsp firmware"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/adsp* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
-}
-
-adreno() {
-	pkgdesc="Xiaomi POCO X3 Pro adreno firmware"
-
-	install -Dm644 "$builddir"/lib/firmware/qcom/a6* -t \
-		"$subpkgdir/lib/firmware/qcom/"
+		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/a640_zap.mbn -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
-
-	install -Dm644 "$srcdir/30-gpu-firmware.files" \
-		"$subpkgdir/usr/share/mkinitfs/files/30-gpu-firmware.files"
-}
-
-ath10k() {
-	pkgdesc="Xiaomi POCO X3 Pro ath10k firmware"
-
-	install -Dm644 "$builddir"/lib/firmware/ath10k/WCN3990/hw1.0/board-2.bin -t \
-		"$subpkgdir/lib/firmware/ath10k/WCN3990/hw1.0/"
-
-	install -Dm644 "$builddir"/lib/firmware/ath10k/WCN3990/hw1.0/firmware-5.bin -t \
-		"$subpkgdir/lib/firmware/ath10k/WCN3990/hw1.0/"
-}
-
-bluetooth() {
-	pkgdesc="Xiaomi POCO X3 Pro bluetooth firmware"
-
-	install -Dm644 "$builddir"/lib/firmware/qca/cr* -t \
-		"$subpkgdir/lib/firmware/qca/"
-}
-
-cdsp() {
-	pkgdesc="Xiaomi POCO X3 Pro cdsp firmware"
+		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/cdsp* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
-}
-
-modem() {
-	pkgdesc="Xiaomi POCO X3 Pro modem firmware"
+		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/modem* -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
-}
-
-touchscreen() {
-	pkgdesc="Xiaomi POCO X3 Pro touchscreen firmware"
+		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/novatek/j20s_novatek_ts* -t \
-		"$subpkgdir/lib/firmware/novatek/"
+		"$subpkgdir/usr/lib/firmware/novatek/"
 
 	install -Dm644 "$srcdir/30-touchscreen-firmware.files" \
 		"$subpkgdir/usr/share/mkinitfs/files/30-touchscreen-firmware.files"
-}
-
-wlan() {
-	pkgdesc="Xiaomi POCO X3 Pro wlan firmware"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/wlanmdsp.mbn -t \
-		"$subpkgdir/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 }
 
 sha512sums="
 dc94db8d3988c9c7cf64abea0801488e08f528cb6cc7693954f025d160347be8d900823461b3b51bee553f1876b093e8a87dc04ca9b648f82b5609feea2ec57a  firmware-xiaomi-vayu-9240ae83a70189c7513666a245a72de2c7aaf698.tar.gz
-3bd126b54a454510ae6c7138e383c88d5c3242748a918940225fc730960c7b7d5ae0956e2d1b214f0f7ef8fc9d7ddb8ef9660b0f95c36f097f24cbcc4efe73ed  30-gpu-firmware.files
 6da6100e701ec1b1893de807ad48904cb49d50f914d53224ec152a0f52c92f47db6e2702c311165a5ca1a5e991a2541a1627e91b3aeb2875694257c2513741a8  30-touchscreen-firmware.files
 "
