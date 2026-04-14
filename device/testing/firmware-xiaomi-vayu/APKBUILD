@@ -22,25 +22,25 @@ depends="
 package() {
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/adsp* -t \
-		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/a640_zap.mbn -t \
-		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/cdsp* -t \
-		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/modem* -t \
-		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 
 	install -Dm644 "$builddir"/lib/firmware/novatek/j20s_novatek_ts* -t \
-		"$subpkgdir/usr/lib/firmware/novatek/"
+		"$pkgdir/usr/lib/firmware/novatek/"
 
 	install -Dm644 "$srcdir/30-touchscreen-firmware.files" \
-		"$subpkgdir/usr/share/mkinitfs/files/30-touchscreen-firmware.files"
+		"$pkgdir/usr/share/mkinitfs/files/30-touchscreen-firmware.files"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/wlanmdsp.mbn -t \
-		"$subpkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
 }
 
 sha512sums="
