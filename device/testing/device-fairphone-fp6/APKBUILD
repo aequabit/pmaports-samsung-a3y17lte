@@ -3,7 +3,7 @@ maintainer="Luca Weiss <luca@lucaweiss.eu>"
 pkgname=device-fairphone-fp6
 pkgdesc="The Fairphone (Gen. 6)"
 pkgver=6
-pkgrel=1
+pkgrel=2
 url="https://postmarketos.org"
 license="MIT"
 arch="aarch64"
@@ -24,6 +24,7 @@ depends="
 	postmarketos-base
 	soc-qcom
 	soc-qcom-modem
+	soc-qcom-pd-mapper
 	soc-qcom-qbootctl
 "
 makedepends="devicepkg-dev"
