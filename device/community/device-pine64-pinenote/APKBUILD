@@ -1,7 +1,7 @@
 maintainer="Antoine Martin (ayakael) <dev@ayakael.net>"
 pkgname=device-pine64-pinenote
 pkgdesc="Pine64 PineNote"
-pkgver=13
+pkgver=14
 pkgrel=0
 _commit="28d2c05ab4e80a7972611cd3188f3e8be4197f6a"
 url="https://postmarketos.org"
@@ -209,13 +209,13 @@ firmware() {
 		-t "$subpkgdir"/usr/libexec/pinenote
 
 	# create empty waveform firmware so that initial mkinitfs doesn't fail
-	mkdir -p "$subpkgdir"/lib/firmware/rockchip
-	touch "$subpkgdir"/lib/firmware/rockchip/ebc.wbf
-	touch "$subpkgdir"/lib/firmware/rockchip/custom_wf.bin
+	mkdir -p "$subpkgdir"/usr/lib/firmware/rockchip
+	touch "$subpkgdir"/usr/lib/firmware/rockchip/ebc.wbf
+	touch "$subpkgdir"/usr/lib/firmware/rockchip/custom_wf.bin
 
 	# symbolic link for wifi firmware to where drivers expects it
-	mkdir -p "$subpkgdir"/lib/firmware/brcm
-	ln -s ../cypress/cyfmac43455-sdio.bin.zst "$subpkgdir"/lib/firmware/brcm/brcmfmac43455-sdio.pine64,pinenote-v1.2.bin.zst
+	mkdir -p "$subpkgdir"/usr/lib/firmware/brcm
+	ln -s ../cypress/cyfmac43455-sdio.bin.zst "$subpkgdir"/usr/lib/firmware/brcm/brcmfmac43455-sdio.pine64,pinenote-v1.2.bin.zst
 }
 
 sway() {
@@ -295,7 +295,7 @@ cd6d7bfa3881e299c911d17db676f974f00e4e63e37101da5e0bfae90458305d0638637444f2f4df
 3a229912fad5d6aa8942fa987872cb0141c064f4bbbed813e9bcd0594ee4bdbf7c8715becb9e071c66ccd5f8b01cb8676686d8cdcf99b7a1f1abb1c9de38f7d4  kernel-cmdline.conf
 e0d3ac808e7a4f05df327a824e30dc54864908e31f4a643f6e85f054ab812eeb28fef647eb52ae85bfad7d40c9cd81c43c1cdc575de5dbc04304d74862d9772c  modules-initfs
 df0565391a66eed53ed817d3d1415bef000f9ed33ef2e8aa3016be3ecc21dd4a357e57838979d2710256776666dc01bfee8bf8a95b08a20a62d46cfbd8ac6c35  partition-table.txt
-29710d80112f8797adf7e3dfd54771d8752d29cb265532e235fe406e380056ac846929568ddbe5110bbd74da337e2f8cd905e4092c14bc94aea07dc83f39aa6e  pinenote-init-waveform.initd
+98ccd6e3fb51c3ec42c6031ba6ba12f5a8d42374658b9c90c61c6b3ea3cda5ce181c092cbbbe63e525e77d18dac4cb6cff9fa0b96d8b424fcf3225dc74d597cb  pinenote-init-waveform.initd
 8f7a5ad2f407de8c474d54dfdb9cc099c96e8918fc123f8b2a8ff911d7e1c7ca6fe30f9cea8ee2f0c1ba5f3e53359193d0683ca912f0b66e79a12814ce38dd98  30-eink-waveform.files
 ac433eebbc35a48561837495997aee4e55510b979bc0d8e3bafb761bc1be5b4bdeed2f456369dcbc582688aefd07c63966b0d72b6ffa99e84cfd868e677f02c8  50-touchscreen.conf
 6ba6638754e00908243de2f73ed6898dac03638a200dcf7b7cd9684757355ee1eb0ac874af0f971ad2e054c1a8c471867bdaea4d9aaf7eea6d3cf81ac7dd73a2  panfrost.conf
