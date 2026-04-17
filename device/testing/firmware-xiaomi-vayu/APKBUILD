@@ -13,11 +13,6 @@ source="
 	30-touchscreen-firmware.files
 "
 builddir="$srcdir/$pkgname-$_commit"
-depends="
-	firmware-qcom-adreno-a640
-	linux-firmware-ath10k
-	linux-firmware-qca
-"
 
 package() {
 
