@@ -84,7 +84,7 @@ echo ratelimit > /proc/sys/kernel/printk_devkmsg
 
 # Vibrate to indicate that we are booting
 if [ "$IN_CI" = "false" ]; then
-	beebzzr &
+	beebzzr -v &
 fi
 
 killall udevd syslogd 2>/dev/null
