@@ -21,6 +21,7 @@ community = [
 	"category:input",
 	"category:iwd",
 	"category:netboot",
+	"category:netmount",
 	"category:nftables",
 	"category:usb",
 	"category:usb_gadgets",
@@ -55,7 +56,6 @@ CRYPTO_AES = "y"
 CRYPTO_XTS = "y"
 DEVTMPFS = "y"
 DM_CRYPT = "y"
-DRM_FBDEV_EMULATION = "y"
 FB = "y"
 INPUT_EVDEV = "m"
 KINETO_GAN = "n"
@@ -66,6 +66,8 @@ SYSVIPC = "y"
 TMPFS_POSIX_ACL = "y"
 USE_VFB = "n"
 VT = "y"
+["category:default".">=4.3.0"."all"]
+DRM_FBDEV_EMULATION = "y"
 ["category:default".">=2.6.0"."all"]
 BINFMT_ELF = "y"
 ["category:default".">=3.10.0"."all"]
@@ -119,22 +121,22 @@ USER_NS = "y"
 UTS_NS = "y"
 
 ["category:netmount".">=2.6.0"."all"]
-CACHEFILES = "y"
-CRYPTO_CAMELLIA = "y"
-CRYPTO_CTS = "y"
+CACHEFILES = "m"
+CRYPTO_CAMELLIA = "m"
+CRYPTO_CTS = "m"
 CRYPTO_HMAC = "y"
 CRYPTO_SHA256 = "y"
 CRYPTO_SHA512 = "y"
 FSCACHE = "y"
-NFS_FS = "y"
+NFS_FS = "m"
 NFS_FSCACHE = "y"
-NFS_V3 = "y"
-NFS_V4 = "y"
-RPCSEC_GSS_KRB5 = "y"
+NFS_V3 = "m"
+NFS_V4 = "m"
+RPCSEC_GSS_KRB5 = "m"
 ["category:netmount".">=3.1.0"."all"]
 CRYPTO_CMAC = "m"
 ["category:netmount".">=3.10.0"."all"]
-CRYPTO_AES_TI = "y"
+CRYPTO_AES_TI = "m"
 ["category:netmount".">=3.10.0"."aarch64"]
 CRYPTO_AES_ARM64_CE_BLK = "y"
 ["category:netmount".">=4.14.0"."all"]
@@ -611,6 +613,7 @@ USB_STORAGE = "m"  # USB mass storage devices
 USB_UAS = "m"  # USB Attached SCSI (faster storage access)
 USB_USBNET = "m"  # USB Ethernet
 USB_RTL8152 = "m"  # USB Ethernet
+USB_NET_RNDIS_HOST = "m"  # USB Ethernet via RNDIS
 
 ["category:virt".">=0.0.0"."all"]
 HW_RANDOM_VIRTIO = "m"
@@ -635,6 +638,9 @@ LEDS_GROUP_MULTICOLOR = "y"  # pma!5991
 EFIVAR_FS = "m"
 ["category:immutable".">=0.0.0"."all"]
 DM_VERITY = "m"
+
+["category:hardening".">=0.0.0"."all"]
+SECURITY_DMESG_RESTRICT = "y"
 
 # In 6.18+, CFI_CLANG is CFI
 ["category:hardening".">=6.18_rc1"."x86_64 aarch64 armv7 riscv64"]
@@ -667,6 +673,15 @@ SHADOW_CALL_STACK = "y"
 ["category:rust".">=6.1.0"."all"]
 DEBUG_INFO_BTF = "n" # Conflicts with LTO when Rust is enabled
 DEBUG_INFO_BTF_MODULES = "n" # Conflicts with LTO when Rust is enabled
+
+# SELinux support, separate from hardening to keep it opt-in for now
+["category:selinux".">=0.0.0"."all"]
+DEFAULT_SECURITY_SELINUX = "y"
+AUDIT = "y" # Required by SELinux
+SECURITY_NETWORK = "y" # Required by SELinux
+SECURITY_SELINUX = "y"
+SECURITY_SELINUX_BOOTPARAM = "y"
+LSM = "landlock,lockdown,yama,loadpin,safesetid,selinux,smack,tomoyo,ipe,bpf"
 
 # Wine / Proton support
 ["category:wine".">=6.14.0"."all"]
