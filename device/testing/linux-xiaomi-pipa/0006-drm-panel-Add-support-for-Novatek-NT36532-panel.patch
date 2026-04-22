@@ -1,7 +1,7 @@
-From f68a0323a86ad9b415586da939be8845b320a30e Mon Sep 17 00:00:00 2001
+From 3f44cf54222125b002670da6d951efdc696ce53a Mon Sep 17 00:00:00 2001
 From: Arseniy Velikanov <me@adomerle.pw>
 Date: Wed, 11 Feb 2026 21:05:40 +0700
-Subject: [PATCH 08/11] drm/panel: Add support for Novatek NT36532 panel
+Subject: [PATCH 06/10] drm/panel: Add support for Novatek NT36532 panel
 
 Add a driver for panels using the Novatek NT36532 Display Driver IC,
 including support for the CSOT panel used in the Xiaomi Pad 6 tablets.

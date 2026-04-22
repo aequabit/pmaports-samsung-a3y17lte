@@ -1,7 +1,7 @@
-From 325c6138279aafbd21d424ae01c6f255bad02ac7 Mon Sep 17 00:00:00 2001
+From d3a973d53da8d1fed2f33ce5c2f739540609dec3 Mon Sep 17 00:00:00 2001
 From: Jun Nie <jun.nie@linaro.org>
 Date: Wed, 1 Oct 2025 21:59:13 +0800
-Subject: [PATCH 07/11] drm/msm/dsi: support DSC configurations with
+Subject: [PATCH 05/10] drm/msm/dsi: support DSC configurations with
  slice_per_pkt > 1
 
 Some panels support multiple slice to be sent in a single DSC packet. And

@@ -1,7 +1,7 @@
-From 46a5e8accfd406ce06451fe336d0b4f377f39d51 Mon Sep 17 00:00:00 2001
+From 02353640caafcfe0b86843767ac62cd7e53b0ccd Mon Sep 17 00:00:00 2001
 From: Jianhua Lu <lujianhua000@gmail.com>
 Date: Mon, 11 Dec 2023 09:23:28 +0800
-Subject: [PATCH 11/11] ASoC: qcom: sm8250: Add tdm support
+Subject: [PATCH 08/10] ASoC: qcom: sm8250: Add tdm support
 
 ASoC: qcom: sm8250: Add primary tdm support
 
