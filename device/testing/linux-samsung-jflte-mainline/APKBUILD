@@ -18,6 +18,7 @@ makedepends="
 	findutils
 	flex
 	gmp-dev
+	llvm
 	mpc1-dev
 	mpfr-dev
 	openssl-dev
@@ -50,7 +51,7 @@ prepare() {
 
 build() {
 	unset LDFLAGS
-	make ARCH="$_carch" CC="${CC:-gcc}" \
+	make ARCH="$_carch" LLVM=1 \
 		LZMA="xz --format=lzma" \
 		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-postmarketOS"
 }
@@ -59,6 +60,7 @@ package() {
 	mkdir -p "$pkgdir"/boot
 	make zinstall modules_install dtbs_install \
 		ARCH="$_carch" \
+		LLVM=1 \
 		LZMA="xz --format=lzma" \
 		INSTALL_PATH="$pkgdir"/boot \
 		INSTALL_MOD_PATH="$pkgdir" \
