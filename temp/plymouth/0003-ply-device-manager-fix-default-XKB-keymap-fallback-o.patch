@@ -1,0 +1,29 @@
+From 3d3dc3ef7dabcec70f0a6818c3489abd73929059 Mon Sep 17 00:00:00 2001
+From: Clayton Craft <clayton@craftyguy.net>
+Date: Fri, 17 Apr 2026 09:56:27 -0700
+Subject: [PATCH 3/4] ply-device-manager: fix default XKB keymap fallback
+ overriding KEYMAP
+
+Only fall back to libxkbcommon defaults when neither XKBLAYOUT nor
+KEYMAP is set, preserving VT-based input for systems that only
+configure KEYMAP.
+---
+ src/libply-splash-core/ply-device-manager.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/libply-splash-core/ply-device-manager.c b/src/libply-splash-core/ply-device-manager.c
+index 75a1a712..27dc4957 100644
+--- a/src/libply-splash-core/ply-device-manager.c
++++ b/src/libply-splash-core/ply-device-manager.c
+@@ -850,7 +850,7 @@ parse_vconsole_conf (ply_device_manager_t *manager)
+ 
+         ply_trace ("KEYMAP: %s, XKBLAYOUT: %s, XKBMODEL %s, XKBVARIANT: %s, XKBOPTIONS: %s\n", keymap, xkb_layout, xkb_model, xkb_variant, xkb_options);
+ 
+-        if (manager->xkb_context != NULL) {
++        if (manager->xkb_context != NULL && keymap == NULL) {
+                 struct xkb_rule_names xkb_keymap = {
+                         .layout  = xkb_layout,
+                         .model   = xkb_model,
+-- 
+2.54.0
+
