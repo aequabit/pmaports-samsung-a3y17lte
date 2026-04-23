@@ -13,8 +13,17 @@ source="
 	30-touchscreen-firmware.files
 "
 builddir="$srcdir/$pkgname-$_commit"
+subpackages="
+	$pkgname-ath10k:ath10k
+"
 
 package() {
+
+	install -Dm644 "$builddir"/lib/firmware/ath10k/WCN3990/hw1.0/board-2.bin -t \
+		"$pkgdir/lib/firmware/ath10k/WCN3990/hw1.0/"
+
+	install -Dm644 "$builddir"/lib/firmware/ath10k/WCN3990/hw1.0/firmware-5.bin -t \
+		"$pkgdir/lib/firmware/ath10k/WCN3990/hw1.0/"
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/adsp* -t \
 		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
@@ -36,6 +45,13 @@ package() {
 
 	install -Dm644 "$builddir"/lib/firmware/qcom/sm8150/xiaomi/vayu/wlanmdsp.mbn -t \
 		"$pkgdir/usr/lib/firmware/qcom/sm8150/xiaomi/vayu/"
+}
+
+ath10k() {
+	pkgdesc="WiFi firmware for Qualcomm SM8150 devices"
+	replaces="linux-firmware-ath10k"
+
+	amove lib/firmware/ath10k/WCN3990/hw1.0/*
 }
 
 sha512sums="
