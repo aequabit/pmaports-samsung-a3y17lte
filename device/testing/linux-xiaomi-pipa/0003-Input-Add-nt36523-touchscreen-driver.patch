@@ -1,18 +1,18 @@
-From 14b7bb903750dc3815eb713d15f523f9183d0cdc Mon Sep 17 00:00:00 2001
+From 1265f76dbe8f1eaf246aa0dd59d5671bcbed26b2 Mon Sep 17 00:00:00 2001
 From: Jianhua Lu <lujianhua000@gmail.com>
 Date: Thu, 4 Aug 2022 13:26:26 +0800
-Subject: [PATCH 03/11] Input: Add nt36523 touchscreen driver
+Subject: [PATCH 03/10] Input: Add nt36523 touchscreen driver
 
 ---
  drivers/input/touchscreen/Kconfig             |    2 +
  drivers/input/touchscreen/Makefile            |    1 +
  drivers/input/touchscreen/nt36523/Kconfig     |   11 +
  drivers/input/touchscreen/nt36523/Makefile    |    8 +
- drivers/input/touchscreen/nt36523/nt36xxx.c   | 1943 +++++++++++++++++
- drivers/input/touchscreen/nt36523/nt36xxx.h   |  261 +++
+ drivers/input/touchscreen/nt36523/nt36xxx.c   | 1913 +++++++++++++++++
+ drivers/input/touchscreen/nt36523/nt36xxx.h   |  263 +++
  .../touchscreen/nt36523/nt36xxx_fw_update.c   |  902 ++++++++
  .../touchscreen/nt36523/nt36xxx_mem_map.h     |  656 ++++++
- 8 files changed, 3784 insertions(+)
+ 8 files changed, 3756 insertions(+)
  create mode 100644 drivers/input/touchscreen/nt36523/Kconfig
  create mode 100644 drivers/input/touchscreen/nt36523/Makefile
  create mode 100644 drivers/input/touchscreen/nt36523/nt36xxx.c
@@ -75,10 +75,10 @@ index 000000000000..d16afc8f127f
 +	nt36xxx_fw_update.o
 diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
 new file mode 100644
-index 000000000000..fc9829a6b6e0
+index 000000000000..86d9d1bab583
 --- /dev/null
 +++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
-@@ -0,0 +1,1943 @@
+@@ -0,0 +1,1913 @@
 +/*
 + * Copyright (C) 2010 - 2018 Novatek, Inc.
 + * Copyright (C) 2021 XiaoMi, Inc.
@@ -108,10 +108,6 @@ index 000000000000..fc9829a6b6e0
 +#include <linux/of_gpio.h>
 +#include <linux/of_irq.h>
 +
-+#ifdef CONFIG_DRM
-+#include <drm/drm_notifier.h>
-+#endif
-+
 +#include "nt36xxx.h"
 +
 +#if NVT_TOUCH_ESD_PROTECT
@@ -127,14 +123,11 @@ index 000000000000..fc9829a6b6e0
 +#endif /* #if NVT_TOUCH_ESD_PROTECT */
 +
 +struct nvt_ts_data *ts;
++static struct drm_panel_follower_funcs nt36xxx_panel_follower_funcs;
 +
 +#if BOOT_UPDATE_FIRMWARE
 +static struct workqueue_struct *nvt_fwu_wq;
 +extern void Boot_Update_Firmware(struct work_struct *work);
-+#endif
-+
-+#ifdef CONFIG_DRM
-+static int nvt_drm_notifier_callback(struct notifier_block *self, unsigned long event, void *data);
 +#endif
 +
 +static int32_t nvt_ts_suspend(struct device *dev);
@@ -1359,6 +1352,11 @@ index 000000000000..fc9829a6b6e0
 +	//---eng reset before TP_RESX high
 +	nvt_eng_reset();
 +
++	if (drm_is_panel_follower(&client->dev)) {
++		ts->panel_follower.funcs = &nt36xxx_panel_follower_funcs;
++		devm_drm_panel_add_follower(&client->dev, &ts->panel_follower);
++	}
++
 +#if NVT_TOUCH_SUPPORT_HW_RST
 +	gpio_set_value(ts->reset_gpio, 1);
 +#endif
@@ -1567,27 +1565,12 @@ index 000000000000..fc9829a6b6e0
 +	INIT_WORK(&ts->resume_work, nvt_resume_work);
 +	INIT_WORK(&ts->suspend_work, nvt_suspend_work);
 +
-+#ifdef CONFIG_DRM
-+	ts->drm_notif.notifier_call = nvt_drm_notifier_callback;
-+	ret = mi_drm_register_client(&ts->drm_notif);
-+	if(ret) {
-+		NVT_ERR("register drm_notifier failed. ret=%d\n", ret);
-+		goto err_register_drm_notif_failed;
-+	}
-+#endif
-+
 +	bTouchIsAwake = 1;
 +	NVT_LOG("end\n");
 +
 +	nvt_irq_enable(true);
 +
 +	return 0;
-+
-+#ifdef CONFIG_DRM
-+	if (mi_drm_unregister_client(&ts->drm_notif))
-+		NVT_ERR("Error occurred while unregistering drm_notifier.\n");
-+err_register_drm_notif_failed:
-+#endif
 +
 +err_alloc_work_thread_failed:
 +
@@ -1666,11 +1649,6 @@ index 000000000000..fc9829a6b6e0
 +{
 +	NVT_LOG("Removing driver...\n");
 +
-+#ifdef CONFIG_DRM
-+	if (mi_drm_unregister_client(&ts->drm_notif))
-+		NVT_ERR("Error occurred while unregistering drm_notifier.\n");
-+#endif
-+
 +#if NVT_TOUCH_ESD_PROTECT
 +	if (nvt_esd_check_wq) {
 +		cancel_delayed_work_sync(&nvt_esd_check_work);
@@ -1721,11 +1699,6 @@ index 000000000000..fc9829a6b6e0
 +	NVT_LOG("Shutdown driver...\n");
 +
 +	nvt_irq_enable(false);
-+
-+#ifdef CONFIG_DRM
-+	if (mi_drm_unregister_client(&ts->drm_notif))
-+		NVT_ERR("Error occurred while unregistering drm_notifier.\n");
-+#endif
 +
 +	destroy_workqueue(ts->event_wq);
 +
@@ -1913,34 +1886,6 @@ index 000000000000..fc9829a6b6e0
 +	return 0;
 +}
 +
-+
-+#ifdef CONFIG_DRM
-+static int nvt_drm_notifier_callback(struct notifier_block *self, unsigned long event, void *data)
-+{
-+	int blank = *(enum drm_notifier_data *)data;
-+	struct nvt_ts_data *ts_data =
-+		container_of(self, struct nvt_ts_data, drm_notif);
-+
-+	if (data && ts_data) {
-+		if (event == MI_DRM_EARLY_EVENT_BLANK) {
-+			if (blank == MI_DRM_BLANK_POWERDOWN) {
-+				NVT_LOG("event=%lu, *blank=%d\n", event, blank);
-+				flush_workqueue(ts_data->event_wq);
-+				queue_work(ts_data->event_wq, &ts_data->suspend_work);
-+			}
-+		} else if (event == MI_DRM_EVENT_BLANK) {
-+			if (blank == MI_DRM_BLANK_UNBLANK) {
-+				NVT_LOG("event=%lu, *blank=%d\n", event, blank);
-+				flush_workqueue(ts_data->event_wq);
-+				queue_work(ts_data->event_wq, &ts_data->resume_work);
-+			}
-+		}
-+	}
-+
-+	return 0;
-+}
-+#endif
-+
 +static int nvt_pm_suspend(struct device *dev)
 +{
 +	if (device_may_wakeup(dev) && ts->db_wakeup) {
@@ -1968,6 +1913,35 @@ index 000000000000..fc9829a6b6e0
 +static const struct dev_pm_ops nvt_dev_pm_ops = {
 +	.suspend = nvt_pm_suspend,
 +	.resume = nvt_pm_resume,
++};
++
++static int panel_prepared(struct drm_panel_follower *follower)
++{
++	struct nvt_ts_data *ts = container_of(follower, struct nvt_ts_data, panel_follower);
++
++	NVT_LOG("panel prepared\n");
++
++	flush_workqueue(ts->event_wq);
++	queue_work(ts->event_wq, &ts->resume_work);
++
++	return 0;
++}
++
++static int panel_unpreparing(struct drm_panel_follower *follower)
++{
++	struct nvt_ts_data *ts = container_of(follower, struct nvt_ts_data, panel_follower);
++
++	NVT_LOG("panel unpreparing\n");
++
++	flush_workqueue(ts->event_wq);
++	queue_work(ts->event_wq, &ts->suspend_work);
++
++	return 0;
++}
++
++static struct drm_panel_follower_funcs nt36xxx_panel_follower_funcs = {
++	.panel_prepared = panel_prepared,
++	.panel_unpreparing = panel_unpreparing,
 +};
 +
 +static const struct spi_device_id nvt_ts_id[] = {
@@ -2009,12 +1983,8 @@ index 000000000000..fc9829a6b6e0
 +	.driver = {
 +		.name	= NVT_SPI_NAME,
 +		.owner	= THIS_MODULE,
-+#ifdef CONFIG_PM
 +		.pm = &nvt_dev_pm_ops,
-+#endif
-+#ifdef CONFIG_OF
 +		.of_match_table = nvt_match_table,
-+#endif
 +	},
 +};
 +
@@ -2024,10 +1994,10 @@ index 000000000000..fc9829a6b6e0
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.h b/drivers/input/touchscreen/nt36523/nt36xxx.h
 new file mode 100644
-index 000000000000..c826308a5492
+index 000000000000..89d405096bbe
 --- /dev/null
 +++ b/drivers/input/touchscreen/nt36523/nt36xxx.h
-@@ -0,0 +1,261 @@
+@@ -0,0 +1,263 @@
 +/*
 + * Copyright (C) 2010 - 2018 Novatek, Inc.
 + * Copyright (C) 2021 XiaoMi, Inc.
@@ -2049,6 +2019,7 @@ index 000000000000..c826308a5492
 +#ifndef 	_LINUX_NVT_TOUCH_H
 +#define		_LINUX_NVT_TOUCH_H
 +
++#include <drm/drm_panel.h>
 +#include <linux/delay.h>
 +#include <linux/input.h>
 +#include <linux/of.h>
@@ -2170,6 +2141,7 @@ index 000000000000..c826308a5492
 +	struct notifier_block fb_notif;
 +#endif
 +#endif
++	struct drm_panel_follower panel_follower;
 +	uint32_t config_array_size;
 +	struct nvt_config_info *config_array;
 +	const struct nvt_ts_desc *desc;
