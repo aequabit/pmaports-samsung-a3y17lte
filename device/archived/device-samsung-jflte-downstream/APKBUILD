@@ -1,5 +1,6 @@
 # Archived: Downstream port, only for testing. Use mainline port!
 # Reference: <https://postmarketos.org/devicepkg>
+maintainer="Alex-min <contact@alex-min.fr>"
 pkgname=device-samsung-jflte-downstream
 pkgdesc="Samsung Galaxy S4 (Downstream)"
 pkgver=5
@@ -15,7 +16,6 @@ depends="
 	msm-fb-refresher
 "
 makedepends="devicepkg-dev"
-subpackages="$pkgname-nonfree-firmware:nonfree_firmware"
 source="deviceinfo kernel-cmdline.conf fb.modes"
 
 build() {
@@ -26,12 +26,6 @@ package() {
 	install -D -m644 "$srcdir"/fb.modes \
 		"$pkgdir"/etc/fb.modes
 	devicepkg_package $startdir $pkgname
-}
-
-nonfree_firmware() {
-	pkgdesc="Wifi firmware"
-	depends="firmware-samsung-jflte"
-	mkdir "$subpkgdir"
 }
 
 sha512sums="

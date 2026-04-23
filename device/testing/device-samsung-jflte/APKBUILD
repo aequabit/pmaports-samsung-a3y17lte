@@ -10,20 +10,13 @@ arch="armv7"
 options="!check !archcheck"
 depends="
 	postmarketos-base
+	linux-samsung-jflte
 	mkbootimg
 "
 makedepends="devicepkg-dev"
-subpackages="
-	$pkgname-kernel-downstream:kernel_downstream
-	$pkgname-kernel-mainline:kernel_mainline
-	$pkgname-nonfree-firmware:nonfree_firmware
-"
 source="
 	deviceinfo
-	deviceinfo.downstream
-	fb.modes
-	kernel-cmdline.downstream.conf
-	kernel-cmdline.mainline.conf
+	kernel-cmdline.conf
 "
 
 build() {
@@ -34,36 +27,7 @@ package() {
 	devicepkg_package $startdir $pkgname
 }
 
-kernel_mainline() {
-	pkgdesc="Mainline kernel"
-	depends="linux-samsung-jflte-mainline"
-	devicepkg_subpackage_kernel $startdir $pkgname $subpkgname
-}
-
-kernel_downstream() {
-	pkgdesc="Downstream kernel"
-	depends="
-		linux-samsung-jflte
-		msm-fb-refresher
-	"
-	devicepkg_subpackage_kernel $startdir $pkgname $subpkgname
-
-	install -Dm644 "$srcdir"/deviceinfo.downstream \
-		"$subpkgdir"/usr/share/deviceinfo/$subpkgname
-	install -Dm644 "$srcdir"/fb.modes \
-		"$subpkgdir"/etc/fb.modes
-}
-
-nonfree_firmware() {
-	pkgdesc="Wifi firmware"
-	depends="firmware-samsung-jflte"
-	mkdir "$subpkgdir"
-}
-
 sha512sums="
-a27136960e623cbe9e1c8f5e8e5889523a67dc3d004e57b292115b8bf2a5e563b2d28cdc6b5936a7d2e6e32b97bfa574b322d18f7e7c6b86001062f1ad1d987d  deviceinfo
-cc310756adb534d24c26e3f9a785bb56fc2d0ca9dff4179b1632de4ddcab480e95fc4e0e301a5eb958d8d0629a843eb35ec5772dc46b14c26c298872318813ec  deviceinfo.downstream
-515cd3be1816bea9a1859a37f6568e3e82a9f8f16cbbc71ba13d60723f98eafbda9046ebb1ee7f4ae23dd2b2b2b18506f64516ca45ff71af18e7c163f12248bd  fb.modes
-ac6545e7b812a53d4fffc8848801b0cfc90a83b2b281a65ee9d66b82ce76d31a5fdc24655c2d3dffbc32282a4313631ac9146821a15b2e1d955c5e8dcad2becc  kernel-cmdline.downstream.conf
-52d2d4dc9523c4078bf86a902ba305de9dbbaa78f049eb2608d17818ae26fbd17df82a24cc02ba4201a6b53cd738c9a3036b10274d44e3f031b20758ed078105  kernel-cmdline.mainline.conf
+ab10ba8b039d2b326b1d2bd10dfa2c304a110705322a19cbafd4a4fd042de83aee9592c505373b5daa6331e67b8beaf236cd8e49479b7b623c82bd100836ca3b  deviceinfo
+cfccd71f52fccdc6801b9eb9f994c2984d411e24ffc39e859dcc16315d5e03bc5bed6138a4558d3bb6690885c0171a478bf03656b67c37e302e80972ba25aceb  kernel-cmdline.conf
 "
