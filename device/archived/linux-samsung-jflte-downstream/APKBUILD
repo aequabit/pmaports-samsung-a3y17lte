@@ -1,7 +1,8 @@
 # Reference: <https://postmarketos.org/vendorkernel>
 # Kernel config based on: arch/arm/configs/jf_defconfig
 
-pkgname=linux-samsung-jflte
+maintainer="Alex-min <contact@alex-min.fr>"
+pkgname=linux-samsung-jflte-downstream
 pkgver=3.4.113
 pkgrel=2
 pkgdesc="Samsung Galaxy S4 kernel fork"
@@ -46,7 +47,7 @@ package() {
 }
 
 sha512sums="
-5301543d6f04c0b70ee8892cbc81e5c81965dd4e81b76282520f9bb7de8cebcb15323d8a58cc5ddaa29c7d7ef0107dcd9022bdbdd05e944516afbc256870513d  linux-samsung-jflte-0b7873d52c2331383f37eb908e54940eeac07345.tar.gz
+5301543d6f04c0b70ee8892cbc81e5c81965dd4e81b76282520f9bb7de8cebcb15323d8a58cc5ddaa29c7d7ef0107dcd9022bdbdd05e944516afbc256870513d  linux-samsung-jflte-downstream-0b7873d52c2331383f37eb908e54940eeac07345.tar.gz
 b7595ecb480aeb93007bcd941dd131a80884db44fe714c681bdd79ac330df3ae904f8d6f53243f1bdd081949cb5f4b886e051641ea83d737e7b857b4c56dfa00  config-samsung-jflte.armv7
 e3083c260ed9c4fc0d83f43106700b6173876dbfae072f6e6696ac6785a4dc17771fbcb3e21601e04ed29a11bf0f7a2a09ad549375e0c34cea245c7f2e2bcbbd  03-fix-video-argb-setting.patch
 77eba606a71eafb36c32e9c5fe5e77f5e4746caac292440d9fb720763d766074a964db1c12bc76fe583c5d1a5c864219c59941f5e53adad182dbc70bf2bc14a7  gcc7-give-up-on-ilog2-const-optimizations.patch
